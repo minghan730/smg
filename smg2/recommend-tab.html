@@ -1,0 +1,22 @@
+<!-- 智能推荐界面（推荐tab内容，含表单和结果展示） -->
+<div class="tab-content" id="recommend-tab">
+    <div class="recommend-header">
+        <h3>智能推荐</h3>
+        <form id="user-profile-form" style="margin-bottom:24px;">
+            <label for="userName">姓名：</label>
+            <input type="text" id="userName" name="userName" placeholder="请输入姓名" required style="margin-right:12px;">
+            <label for="userDesc">描述：</label>
+            <input type="text" id="userDesc" name="userDesc" placeholder="一句话描述自己" style="margin-right:12px;">
+            <button type="submit" class="btn-primary">获取推荐</button>
+        </form>
+        <div id="recommend-step1"></div>
+        <div id="recommend-step2" style="display:none;">
+            <div id="recommended-article"></div>
+            <button id="choose-article-btn" class="btn-primary" style="display:none;margin-top:12px;">查看更多相关推荐</button>
+        </div>
+        <div id="recommend-step3" style="display:none;">
+            <h4>更多相关推荐</h4>
+            <div id="more-articles"></div>
+        </div>
+    </div>
+</div>

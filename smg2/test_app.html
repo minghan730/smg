@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI图文处理助手</title>
+    <link rel="stylesheet" href="styles_updated.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> AI助手</h2>
+            </div>
+            <div class="sidebar-menu">
+                <button class="menu-item active" data-tab="chat">
+                    <i class="fas fa-comments"></i>
+                    智能对话
+                </button>
+                <button class="menu-item" data-tab="image-search">
+                    <i class="fas fa-search"></i>
+                    图片搜索
+                </button>
+                <button class="menu-item" data-tab="image-edit">
+                    <i class="fas fa-edit"></i>
+                    图像编辑
+                </button>
+                <button class="menu-item" data-tab="article-generation">
+                    <i class="fas fa-newspaper"></i>
+                    文章生成
+                </button>
+                <button class="menu-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    设置
+                </button>
+            </div>
+            <div class="sidebar-footer">
+                <button class="new-chat-btn">
+                    <i class="fas fa-plus"></i>
+                    新建对话
+                </button>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 智能对话界面 -->
+            <div class="tab-content active" id="chat-tab">
+                <div class="chat-header">
+                    <h3>AI图文处理助手</h3>
+                    <p>支持文生图和图像编辑功能，使用DALL-E进行高质量图像处理</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>您好！我是AI图文处理助手。我可以帮您：</p>
+                                <ul>
+                                    <li>🎨 <strong>文生图</strong>：输入文字描述，我来生成配图（使用DALL-E）</li>
+                                    <li>✨ <strong>图像编辑</strong>：使用DALL-E进行高级图像修改</li>
+                                    <li>🔍 <strong>图片搜索</strong>：搜索高质量的免费图片（使用Unsplash）</li>
+                                </ul>
+                                <p>请输入您的需求开始吧！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-actions">
+                        <button class="action-btn" id="uploadBtn">
+                            <i class="fas fa-image"></i>
+                            上传图片
+                        </button>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        
+                        <select id="taskType" class="task-selector">
+                            <option value="text-to-image">文生图</option>
+                            <option value="edit-image">图像编辑</option>
+                            <option value="search-images">图片搜索</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="请输入您的需求，例如：'生成一张量子计算机的图片' 或 '将这张图片改成卡通风格' 或 '搜索自然风景图片'"
+                            rows="3"
+                        ></textarea>
+                        <button class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图片搜索界面 -->
+            <div class="tab-content" id="image-search-tab">
+                <div class="search-header">
+                    <h3>图片搜索</h3>
+                    <p>搜索高质量的免费图片，来自Unsplash的专业摄影师作品</p>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-input-section">
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="输入搜索关键词，如：自然、科技、人物、建筑..."
+                                class="search-input"
+                            >
+                            <button class="search-btn" id="searchBtn">
+                                <i class="fas fa-search"></i>
+                                搜索
+                            </button>
+                        </div>
+                        
+                        <div class="search-options">
+                            <label>
+                                每页显示：
+                                <select id="perPageSelect">
+                                    <option value="10">10张</option>
+                                    <option value="20" selected>20张</option>
+                                    <option value="30">30张</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="search-results" id="searchResults" style="display: none;">
+                        <div class="results-header">
+                            <h4 id="resultsTitle">搜索结果</h4>
+                            <div class="pagination" id="pagination"></div>
+                        </div>
+                        <div class="images-grid" id="imagesGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图像编辑界面 -->
+            <div class="tab-content" id="image-edit-tab">
+                <div class="edit-header">
+                    <h3>图像编辑工具</h3>
+                    <p>上传图片进行简单的编辑处理（基础滤镜功能）</p>
+                </div>
+                
+                <div class="edit-container">
+                    <div class="upload-area" id="editUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>点击或拖拽上传图片</p>
+                        <input type="file" id="editImageInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="edit-controls" id="editControls" style="display: none;">
+                        <div class="control-group">
+                            <label>亮度调节</label>
+                            <input type="range" id="brightnessSlider" min="0" max="200" value="100">
+                            <span id="brightnessValue">100%</span>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>对比度调节</label>
+                            <input type="range" id="contrastSlider" min="0" max="200" value="100">
+                            <span id="contrastValue">100%</span>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>饱和度调节</label>
+                            <input type="range" id="saturationSlider" min="0" max="200" value="100">
+                            <span id="saturationValue">100%</span>
+                        </div>
+                        
+                        <div class="edit-actions">
+                            <button class="btn-secondary" id="resetBtn">重置</button>
+                            <button class="btn-primary" id="downloadBtn">下载图片</button>
+                        </div>
+                    </div>
+                    
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <canvas id="editCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 文章生成界面 -->
+            <div class="tab-content" id="article-generation-tab">
+                <div class="article-header">
+                    <h3>图文并茂文章生成</h3>
+                    <p>根据您提供的文字资料、图片和要求，生成专业的新闻文章</p>
+                </div>
+                
+                <div class="article-container">
+                    <div class="article-input-section">
+                        <div class="input-group">
+                            <label for="textContent">文字资料（可选）</label>
+                            <textarea 
+                                id="textContent" 
+                                placeholder="请输入参考的文字资料，如新闻素材、背景信息等..."
+                                rows="6"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="articleRequirements">文章要求</label>
+                            <textarea 
+                                id="articleRequirements" 
+                                placeholder="请描述您对文章的具体要求，如主题、风格、字数、重点等..."
+                                rows="4"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>配图上传（可选）</label>
+                            <div class="image-upload-area" id="articleImageUpload">
+                                <i class="fas fa-images"></i>
+                                <p>点击或拖拽上传图片</p>
+                                <p class="upload-hint">支持多张图片，将自动插入到文章中</p>
+                                <input type="file" id="articleImages" accept="image/*" multiple style="display: none;">
+                            </div>
+                            <div class="uploaded-images" id="uploadedImages"></div>
+                        </div>
+                        
+                        <div class="article-actions">
+                            <button class="btn-primary" id="generateArticleBtn">
+                                <i class="fas fa-magic"></i>
+                                生成文章
+                            </button>
+                            <button class="btn-secondary" id="clearArticleBtn">
+                                <i class="fas fa-trash"></i>
+                                清空内容
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="article-output-section" id="articleOutput" style="display: none;">
+                        <div class="output-header">
+                            <h4>生成的文章</h4>
+                            <div class="output-actions">
+                                <button class="btn-secondary" id="copyArticleBtn">
+                                    <i class="fas fa-copy"></i>
+                                    复制文章
+                                </button>
+                                <button class="btn-secondary" id="downloadArticleBtn">
+                                    <i class="fas fa-download"></i>
+                                    下载HTML
+                                </button>
+                            </div>
+                        </div>
+                        <div class="article-preview" id="articlePreview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设置界面 -->
+            <div class="tab-content" id="settings-tab">
+                <div class="settings-header">
+                    <h3>设置</h3>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <h4>API配置</h4>
+                        <div class="setting-item">
+                            <label for="openaiKey">OpenAI API Key</label>
+                            <input type="password" id="openaiKey" placeholder="输入您的OpenAI API Key">
+                            <small>用于DALL-E图像生成和编辑功能</small>
+                        </div>
+                        <div class="setting-item">
+                            <label for="unsplashKey">Unsplash API Key</label>
+                            <input type="password" id="unsplashKey" placeholder="输入您的Unsplash API Key">
+                            <small>用于图片搜索功能，可在 <a href="https://unsplash.com/developers" target="_blank">Unsplash开发者页面</a> 获取</small>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h4>界面设置</h4>
+                        <div class="setting-item">
+                            <label for="theme">主题</label>
+                            <select id="theme">
+                                <option value="light">浅色主题</option>
+                                <option value="dark">深色主题</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-actions">
+                        <button class="btn-primary" id="saveSettings">保存设置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>AI正在处理中...</p>
+        </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div class="modal-overlay" id="imageModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalImageTitle">图片预览</h4>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="预览图片">
+                <div class="modal-info">
+                    <p id="modalImageInfo"></p>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="downloadModalImage">
+                            <i class="fas fa-download"></i>
+                            下载图片
+                        </button>
+                        <button class="btn-secondary" id="useInArticle">
+                            <i class="fas fa-plus"></i>
+                            用于文章
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script_updated.js"></script>
+</body>
+</html>
+

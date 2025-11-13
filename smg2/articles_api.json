@@ -1,0 +1,26 @@
+﻿
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"articles":[{"content":"Worst to first is one of the hardest things to do in sports, but how do you go
+                     from winless to a Super Bowl berth with a diverse group of kids from a variety of backgrounds an...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: close
+                    Content-Length: 4594
+                    Content-Type: application/json
+                    Date: Tue, 15 Jul 2025 04:14:14 GMT
+                    Server: Werkzeug/3.1.3 Python/3.9.23
+                    
+                    {...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection, close], [Content-Length, 4594], [Content-Type, applicat
+                    ion/json]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 4594
+
+
+
